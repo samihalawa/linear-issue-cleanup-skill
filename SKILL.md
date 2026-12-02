@@ -1,6 +1,6 @@
 ---
 name: linear-issue-cleanup-skill
-description: "Clean up a Linear backlog by closing issues already addressed in code or production state, rescheduling and clarifying issues that still matter, and then systematically implementing the remaining validated work. Use when the user wants Linear kept accurate and wants execution to continue issue by issue instead of stopping at backlog triage."
+description: "Clean up and optimize a Linear backlog: close issues already addressed in code or production, rewrite stale, overlapping, or overly narrative issues into shorter, clearer, cheaper execution artifacts for coding agents, reschedule what still matters, and systematically implement remaining validated work (or stop after triage/rewrite when rewrite-only is requested)."
 ---
 
 # Linear Issue Cleanup Skill
@@ -217,3 +217,10 @@ At the end of the run, report:
 - which valid issues remain and in what execution order
 
 The cleanup is only successful if Linear now matches reality and execution on the remaining work has already started or completed.
+
+## Rewrite-Only Optimization Mode (merged from linear-issues-optimize-skill)
+
+When the user asks strictly to optimize/tighten Linear issues without implementing code:
+- Review live issue descriptions, linked relations, comments, and attached guidance before editing; prefer updating existing issues over creating new ones.
+- Aggressively cut token waste (remove stale hypotheses, duplicated narrative, and tool-limitation chatter).
+- For umbrella issues, keep the parent concise and push execution detail into linked sub-issues; explicitly link overlapping issues and reclassify misleading labels so UX, architecture, analytics, and bug work stay cleanly separated.
